@@ -1,0 +1,232 @@
+
+# Lecture 05 – Cryptography
+
+**Course:** T-401-ICYB – Introduction to Cyber Security  
+**Lecture:** 05 – Cryptography  
+**Date:** 27 November 2026  
+**Lecturer:** Stephan Schiffel
+
+---
+
+## 1. Why Cryptography Matters
+
+Cryptography protects information through mathematical techniques. Its security depends not only on algorithms but also on correct implementation, unpredictable keys and trustworthy identities.
+
+### Example: eMudhra (October 2026)
+
+The lecture describes eight trusted intermediate CA certificates whose private keys were small integers below 256 rather than properly generated 384-bit values. The keys could be recovered from public information.
+
+**Security lesson:** A weak key can still produce valid signatures. Functional tests alone do not establish security.
+
+---
+
+## 2. Cryptographic Primitives
+
+| Primitive | Main purpose | Limitation |
+|---|---|---|
+| Hash | Integrity checking against a trusted digest | No secrecy or authentication by itself |
+| Symmetric encryption | Confidentiality | Requires a shared key; raw encryption does not ensure integrity |
+| Asymmetric encryption | Confidentiality for the private-key holder | Relatively slow; limited input sizes |
+| MAC (HMAC) | Integrity and authentication | Shared secret; no non-repudiation or replay protection by itself |
+| Digital signature | Integrity and public verification of authenticity | Requires a trusted public key |
+
+### Hash Functions
+
+A cryptographic hash maps input to a fixed-length digest deterministically. Small input changes should produce substantially different outputs (the avalanche effect).
+
+### Symmetric and Asymmetric Encryption
+
+Symmetric encryption uses a shared secret key. Asymmetric encryption uses a public/private key pair. Public-key encryption alone does not establish who sent a message.
+
+### MAC and Digital Signatures
+
+HMAC authenticates messages using a shared secret. Digital signatures are created using a private key and verified using a public key; they can support non-repudiation when the key and identity are properly managed.
+
+**Important:** Use authenticated encryption with associated data (AEAD) when both confidentiality and integrity are required.
+
+---
+
+## 3. Hash Security
+
+| Property | Meaning |
+|---|---|
+| Preimage resistance | Given a digest, finding an input that produces it should be difficult. |
+| Second-preimage resistance | Given an input, finding another with the same digest should be difficult. |
+| Collision resistance | Finding any two distinct inputs with the same digest should be difficult. |
+
+These properties can fail independently.
+
+### Examples from the Lecture
+
+- Flame (2012): An MD5 collision was used to forge a Microsoft code-signing certificate.
+- SHAttered (2017): Two distinct PDF files were demonstrated to have the same SHA-1 digest.
+
+**Security lesson:** Collision attacks do not necessarily imply that preimages can be recovered efficiently.
+
+---
+
+## 4. Password Storage
+
+Servers should store password verifiers rather than plaintext passwords. General-purpose hashes are fast, which makes offline password guessing cheaper.
+
+| Algorithm | Main characteristic |
+|---|---|
+| Argon2id | Memory-hard; preferred in the lecture |
+| scrypt | Memory-hard |
+| bcrypt | Established password hashing algorithm |
+| PBKDF2 | Configurable iteration count |
+
+### Nonce, Salt and Pepper
+
+| Value | Secret? | Purpose |
+|---|---|---|
+| Nonce | No | Unique value for a protocol operation; can support replay prevention |
+| Salt | No | Unique password-hashing input that defeats shared precomputed tables |
+| Pepper | Yes | Additional secret stored separately from the password database |
+
+### Account Creation
+
+1. Receive the password over TLS.
+2. Generate a unique random salt.
+3. Retrieve the pepper from secure storage if used.
+4. Compute the password verifier using a password-hashing function.
+5. Store the verifier, salt and algorithm parameters, not the plaintext password or pepper.
+
+**Important:** A salt does not prevent password guessing. A suitable work factor makes each guess more expensive.
+
+### Wi-Fi Example
+
+WPA2 password-based key derivation uses PBKDF2 with the SSID as a salt. Common network names make precomputation more reusable.
+
+---
+
+## 5. Randomness and Key Generation
+
+| Generator | Explanation |
+|---|---|
+| PRNG | Deterministic generator whose output may be predictable from its state. |
+| CSPRNG | Generator designed to make future outputs computationally unpredictable. |
+
+Operating systems collect entropy from system events and provide secure random-number interfaces such as `/dev/urandom` and `getrandom()`.
+
+### Examples from the Lecture
+
+- Debian OpenSSL (2008): Reduced entropy made generated keys predictable; affected keys needed replacement.
+- Internet key study (2012): Shared or weak keys enabled recovery of some TLS and SSH private keys.
+- PlayStation 3 (2010): Reuse of a signing nonce exposed the private signing key.
+
+**Security lesson:** Use operating-system randomness and vetted cryptographic libraries. Nonce requirements depend on the algorithm; reuse can be catastrophic.
+
+---
+
+## 6. Combining Encryption Methods
+
+Asymmetric techniques can establish a shared secret, while symmetric encryption efficiently protects the data.
+
+### Diffie-Hellman Key Agreement
+
+Each participant combines their private value with the other participant's public value to derive a shared secret.
+
+Key agreement is used in protocols such as TLS, SSH, secure messaging and WPA3.
+
+### Man-in-the-Middle Attacks
+
+Unauthenticated key agreement does not prove the identity of the other participant. An intermediary could establish separate connections with both parties.
+
+**Important:** Key agreement must be authenticated to establish who is on the other end.
+
+---
+
+## 7. Certificates and Trust
+
+An X.509 certificate binds a public key to an identity according to its issuer.
+
+### Certificate Chain
+
+1. A trusted root CA signs an intermediate certificate.
+2. The intermediate CA signs a leaf certificate.
+3. The client verifies the chain against its trust store.
+
+### Certificate Transparency
+
+Public append-only logs make certificate issuance auditable. Browser policies require transparency evidence for applicable certificates.
+
+**Security lesson:** Trust in a certificate depends on the issuing chain and the security of its keys.
+
+---
+
+## 8. Key Lifecycle
+
+Keys must be generated securely, stored safely, rotated or replaced when necessary, and retired when no longer needed.
+
+### SSH Key Pairs
+
+```bash
+ssh-keygen -t ed25519
+```
+
+| File | Purpose |
+|---|---|
+| `id_ed25519.pub` | Public key; may be shared |
+| `id_ed25519` | Private key; must remain secret |
+
+**Important:** Never commit private keys to GitHub. Replace compromised keys and update systems that trust them.
+
+---
+
+## 9. Choosing the Correct Primitive
+
+| Goal | Recommended tool |
+|---|---|
+| Detect accidental corruption | Hash |
+| Store passwords | Argon2id or suitable password hashing function |
+| Protect data in transit | Authenticated encryption (AEAD) |
+| Authenticate with a shared secret | MAC / HMAC |
+| Enable public verification | Digital signature |
+| Establish a shared secret | Authenticated key agreement |
+
+---
+
+## 10. Further Research and Discussion Questions
+
+1. How could a certificate authority detect incorrectly generated private keys?
+2. How does password-manager security differ from server-side password storage?
+3. Which cryptographic primitives are affected by quantum computing?
+4. How does forward secrecy protect previously recorded traffic?
+
+---
+
+## 11. Key Takeaways
+
+- Choose cryptographic primitives according to the security property required.
+- Use slow, salted password hashing and appropriate work factors.
+- Generate keys using secure randomness.
+- Authenticate key agreement and use AEAD for data protection.
+- Protect private keys and manage their lifecycle.
+- Do not design your own cryptographic algorithms.
+
+---
+
+## 12. References and Further Reading
+
+### Lecture Slides
+
+**Cryptography** – T-401-ICYB, Reykjavík University, 27 November 2026.
+
+### Recommended Reading
+
+| Resource | Relevance |
+|---|---|
+| [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) | Password hashing and storage |
+| [Debian CVE-2008-0166](https://security-tracker.debian.org/tracker/CVE-2008-0166) | Weak random-number generation |
+| [Mining Your Ps and Qs](https://factorable.net/paper.html) | Weak keys in network devices |
+| [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162) | Certificate Transparency |
+| [Flame collision attack](https://www.microsoft.com/en-us/msrc/blog/2012/06/flame-malware-collision-attack-explained) | MD5 collision case study |
+
+### Keywords
+
+`Cryptography` · `Hashing` · `AEAD` · `HMAC` · `Argon2id` · `Salt` · `Pepper` · `Nonce` · `CSPRNG` · `Diffie-Hellman` · `TLS` · `Certificates` · `SSH`
+
+---
+
+**Study note:** These notes summarize the supplied lecture slides. Consult the original slides and official documentation for exact technical details. Lecture number 05 is inferred from the course sequence.

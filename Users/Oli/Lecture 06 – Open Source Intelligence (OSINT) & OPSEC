@@ -1,0 +1,870 @@
+
+# Lecture 06 – Open Source Intelligence (OSINT)
+
+**Course:** T-401-ICYB – Introduction to Cyber Security  
+**Lecture:** 06 – Open Source Intelligence (OSINT)  
+**Date:** 30 November 2026  
+**Lecturer:** Stephan Schiffel
+
+---
+
+## 1. What Is OSINT?
+
+OSINT stands for **Open Source Intelligence**.
+
+OSINT is the practice of collecting, analyzing and making decisions based on information that is publicly available and legally accessible.
+
+The information can be either free or commercially available.
+
+### OSINT vs. Classified Intelligence
+
+| Feature | OSINT | Classified Intelligence |
+|---|---|---|
+| Information | Publicly available | Restricted |
+| Access | Legally accessible | Requires authorization |
+| Cost | Free or paid | Depends on access |
+| Collection | Public sources | Restricted intelligence sources |
+
+OSINT does not involve:
+- Hacking systems.
+- Stealing restricted information.
+- Unauthorized access.
+- Spying on private communications.
+
+**Key idea:** The information is already available. The skill lies in collecting, connecting and analyzing it.
+
+---
+
+## 2. OSINT Data Sources
+
+OSINT is not limited to search engines.
+
+Information can be collected from many different publicly accessible sources.
+
+### Internet Sources
+
+- Search engines.
+- Social media.
+- LinkedIn.
+- Facebook.
+- Instagram.
+- X.
+- Reddit.
+- Hacker News.
+- Domain registration records.
+
+### Government and Public Records
+
+- Court filings.
+- Property records.
+- Census data.
+- Patent databases.
+- FCC licenses.
+- Financial records.
+- Annual reports.
+
+### Grey Literature
+
+Grey literature refers to material that is not necessarily published through traditional commercial publishing channels.
+
+Examples:
+- Technical reports.
+- Whitepapers.
+- Conference proceedings.
+- Public technical documents.
+- PDF metadata.
+- GitHub commit history.
+
+### Mass Media
+
+- Newspapers.
+- Television.
+- Radio.
+- News websites.
+
+**Cybersecurity connection:** Information from several independent sources can be combined to understand an organization's security posture.
+
+---
+
+## 3. Applications of OSINT in Cybersecurity
+
+### Red Team – Offensive Security
+
+A Red Team simulates attacks against an organization within an authorized scope.
+
+OSINT can support the reconnaissance phase before security testing begins.
+
+Examples:
+- Understanding publicly documented infrastructure.
+- Identifying technologies used by an organization.
+- Examining public DNS records.
+- Understanding potential social engineering risks.
+
+### Blue Team – Defensive Security
+
+A Blue Team focuses on protecting an organization and detecting threats.
+
+Examples:
+- Monitoring reports of exposed credentials.
+- Identifying accidental public repository leaks.
+- Monitoring publicly available threat intelligence.
+- Identifying information unintentionally published by employees.
+
+### Red Team vs. Blue Team
+
+| Red Team | Blue Team |
+|---|---|
+| Simulates authorized attacks | Defends systems |
+| Identifies potential weaknesses | Reduces security risks |
+| Performs reconnaissance | Monitors public exposure |
+| Evaluates security controls | Improves security controls |
+
+**Important:** OSINT does not itself require exploiting a vulnerability.
+
+---
+
+## 4. Applications in Other Sectors
+
+OSINT is used outside cybersecurity.
+
+| Sector | Application |
+|---|---|
+| Law enforcement | Investigating publicly available evidence |
+| Intelligence | Understanding criminal networks |
+| Business intelligence | Competitive analysis |
+| Finance | Mergers and acquisitions due diligence |
+| Supply chains | Verifying suppliers |
+| Journalism | Fact-checking |
+| Geolocation | Verifying where events occurred |
+
+### Journalism Example
+
+Public photographs, satellite imagery and visible landmarks can help journalists verify the location of an event.
+
+---
+
+## 5. The Dark Side of OSINT
+
+Publicly available information can also be misused.
+
+### Target Profiling
+
+Information published online can reveal:
+- Organizational structure.
+- Technologies used by companies.
+- Professional responsibilities.
+- Business relationships.
+
+### Social Engineering
+
+Social engineering involves manipulating people into performing actions or revealing information.
+
+### Spear Phishing
+
+Spear phishing is a targeted form of phishing directed at a particular individual or organization.
+
+Publicly available information can make fraudulent messages appear more convincing.
+
+### Doxing
+
+Doxing involves collecting and publishing personal information about someone, often to intimidate, harass or endanger them.
+
+### Security Implications
+
+Information that appears harmless individually can become sensitive when combined with other information.
+
+**Security lesson:** Be aware of what you and your organization publish online.
+
+---
+
+## 6. Advanced Search Techniques
+
+### Google Dorking
+
+Google Dorking refers to using advanced search operators to narrow search results.
+
+| Operator | Purpose |
+|---|---|
+| `site:` | Restricts results to a specific website |
+| `filetype:` | Searches for a particular file format |
+| `intitle:` | Searches within page titles |
+| Quotation marks | Searches for an exact phrase |
+
+### Examples
+
+```text
+site:example.com
+```
+
+Searches within a particular domain.
+
+```text
+site:example.com filetype:pdf
+```
+
+Finds indexed PDF documents belonging to the domain.
+
+```text
+site:example.com "annual report"
+```
+
+Searches for an exact phrase within the domain.
+
+**Important:** Search engine indexing does not automatically mean that sensitive information is authorized for unrestricted use.
+
+---
+
+## 7. Alternative Search Engines
+
+Different search engines maintain different indexes and use different ranking algorithms.
+
+Examples:
+- Google.
+- Bing.
+- DuckDuckGo.
+- Yandex.
+
+Using several search engines can produce different results.
+
+### Search Engine Privacy
+
+DuckDuckGo claims that it does not retain users' search histories.
+
+However, a company's privacy promise should be distinguished from an independently verified security property.
+
+**Key idea:** No search engine is completely unbiased. Each engine ranks results according to its own criteria.
+
+---
+
+## 8. OSINT Tools
+
+The lecture introduces several tools for collecting and analyzing publicly available information.
+
+| Tool | Purpose |
+|---|---|
+| Sherlock | Searches for accounts associated with usernames |
+| Epieos | Searches for publicly associated account information |
+| Google Lens | Reverse image search |
+| TinEye | Reverse image search |
+| Yandex Images | Image search and comparison |
+| ExifTool | Examines file metadata |
+| Whois | Retrieves domain registration information |
+| DNSDumpster | Examines publicly available DNS information |
+| Wayback Machine | Retrieves archived website versions |
+| Google Earth | Examines geographical and historical imagery |
+| SunCalc | Examines sunlight and shadow positions |
+| OSINT Framework | Directory of OSINT tools and resources |
+
+### Reverse Image Search
+
+Reverse image search uses an image as the search input instead of ordinary text.
+
+It can help:
+- Identify earlier publications of an image.
+- Find related images.
+- Verify image sources.
+- Investigate whether an image has been reused.
+
+### EXIF Metadata
+
+EXIF stands for Exchangeable Image File Format.
+
+Image metadata may contain:
+- Camera model.
+- Creation date.
+- Creation time.
+- GPS coordinates.
+
+**Security lesson:** Images may reveal more information than their visible content.
+
+---
+
+## 9. DNS Records as Intelligence
+
+DNS stands for Domain Name System.
+
+DNS translates domain names into network-related information.
+
+Public DNS records can also reveal information about an organization's service providers.
+
+### Important DNS Record Types
+
+| Record | Purpose |
+|---|---|
+| A | Maps a domain to an IPv4 address |
+| AAAA | Maps a domain to an IPv6 address |
+| MX | Identifies mail servers |
+| NS | Identifies authoritative name servers |
+| CNAME | Defines an alias for another domain name |
+| TXT | Stores text-based information |
+| SPF | Specifies authorized email senders |
+| DMARC | Defines email authentication policy |
+
+### MX Records
+
+MX stands for Mail Exchange.
+
+MX records identify the servers responsible for receiving email for a domain.
+
+For example, an MX record pointing to Google mail infrastructure suggests that Google handles the domain's email.
+
+It does not necessarily mean that Google hosts the company's website.
+
+### SPF
+
+SPF stands for Sender Policy Framework.
+
+SPF identifies which servers or services are authorized to send email on behalf of a domain.
+
+An `include:` entry may identify an external email service.
+
+### DMARC
+
+DMARC stands for Domain-based Message Authentication, Reporting and Conformance.
+
+DMARC defines how receiving mail servers should handle messages that fail the relevant authentication and alignment checks.
+
+| Policy | Meaning |
+|---|---|
+| `none` | Monitor without requesting enforcement |
+| `quarantine` | Treat failing messages as suspicious |
+| `reject` | Request rejection of failing messages |
+
+DMARC can also specify where authentication reports should be sent.
+
+### DNS Commands
+
+```bash
+dig example.com MX
+dig example.com TXT
+dig +short example.com NS
+```
+
+Explanation:
+- `dig`: Retrieves DNS information.
+- `MX`: Requests mail exchange records.
+- `TXT`: Requests text records.
+- `NS`: Requests name server records.
+- `+short`: Produces shorter output.
+
+**Key idea:** DNS records describe service relationships, not only network addresses.
+
+---
+
+## 10. Certificate Transparency
+
+Certificate Transparency (CT) provides publicly accessible logs of TLS certificates.
+
+These logs allow researchers to examine information about publicly trusted certificates.
+
+### Information Available in CT Logs
+
+- Domain names.
+- Subdomain names.
+- Certificate issuance dates.
+- Certificate history.
+
+### crt.sh
+
+`crt.sh` is a search interface for Certificate Transparency logs.
+
+Website:
+
+https://crt.sh/
+
+CT logs can provide information about previously issued certificates without directly connecting to the organization being researched.
+
+### Passive vs. Active Reconnaissance
+
+| Passive reconnaissance | Active reconnaissance |
+|---|---|
+| Uses existing public information | Directly interacts with target systems |
+| Examines third-party records | Sends requests or probes to systems |
+| Example: CT logs | Example: DNS brute force |
+| Does not require contacting the target for CT searches | May appear in target logs |
+
+**Important:** Lab 6 requires passive research. Active security testing is outside the lab's permitted scope.
+
+---
+
+## 11. Document Metadata
+
+Metadata is information describing other data.
+
+Documents may contain metadata that is not immediately visible when reading the document.
+
+### PDF Metadata
+
+PDF files may contain:
+- Author.
+- Producing software.
+- Software version.
+- Creation date.
+- Modification date.
+
+Tools:
+- `pdfinfo`
+- `exiftool`
+
+### Example Commands
+
+```bash
+pdfinfo document.pdf
+```
+
+```bash
+exiftool document.pdf
+```
+
+These commands examine a locally available document.
+
+### Microsoft Office Metadata
+
+Office documents may contain metadata in:
+
+```text
+docProps/core.xml
+docProps/app.xml
+```
+
+Information may include:
+- Author.
+- Last modified by.
+- Company name.
+- Document properties.
+
+### Git Repository Metadata
+
+Public Git repositories may contain:
+- Commit dates.
+- Author information.
+- Development history.
+
+### Security Implications
+
+Organizations should consider removing unnecessary sensitive metadata before publishing documents.
+
+**Security lesson:** A document may reveal information about how, when and by whom it was created.
+
+---
+
+## 12. Technology Stack Fingerprinting
+
+Technology stack fingerprinting involves identifying technologies used by a website or organization.
+
+Information can be obtained from content that is already publicly available.
+
+### HTTP Response Headers
+
+Examples:
+- `Server`
+- `X-Powered-By`
+- Cookie names.
+
+### HTML Information
+
+Public HTML may contain:
+- Generator metadata.
+- JavaScript references.
+- Stylesheet references.
+- Asset paths.
+
+Examples of recognizable paths:
+
+```text
+/wp-content/
+/static/js/
+```
+
+### Wappalyzer
+
+Wappalyzer identifies technologies associated with websites.
+
+It may identify:
+- Content management systems.
+- JavaScript frameworks.
+- Web technologies.
+- Visible software versions.
+
+### Job Advertisements
+
+Public job advertisements may describe technologies used by an organization.
+
+For example, a company advertising for an AWS specialist may indicate that AWS knowledge is relevant to its operations.
+
+However, such information should not automatically be treated as proof of a particular infrastructure configuration.
+
+**Important:** Identifying a technology is not the same as proving that it is vulnerable.
+
+---
+
+## 13. What Is OPSEC?
+
+OPSEC stands for **Operational Security**.
+
+OPSEC is the process of protecting individual pieces of information that could be combined to reveal critical information.
+
+Examples of critical information:
+- Identity.
+- Location.
+- Organizational activities.
+- Sensitive relationships.
+
+### Why Is OPSEC Important?
+
+Individual pieces of information may appear harmless.
+
+When combined, they can reveal sensitive details about a person or organization.
+
+### Information Websites May Collect
+
+- IP addresses.
+- Browser information.
+- Device information.
+- Referrer information.
+
+### Reciprocal Surveillance
+
+Reciprocal surveillance describes a situation where an organization being investigated may also observe information about the investigator.
+
+For example, website operators may examine their own server logs.
+
+**Key idea:** Researchers also create a digital footprint.
+
+---
+
+## 14. Protecting Hardware and Software
+
+Research environments can be isolated to reduce exposure to malware and unwanted tracking.
+
+### Virtual Machines
+
+A virtual machine can provide a separate environment for research.
+
+Benefits:
+- Separates research from ordinary computer activities.
+- Reduces cross-contamination.
+- Provides an isolated software environment.
+
+### Tails OS
+
+Tails is an example of an amnesic live operating system.
+
+The lecture describes Tails as:
+- A system that can run from a USB drive.
+- Designed to minimize retained local activity.
+- Using the Tor network for internet traffic.
+
+### Security Considerations
+
+Isolation and privacy tools do not guarantee complete anonymity or protection.
+
+**Connection to Lecture 02:** Virtualization provides isolation between a research environment and the host system.
+
+---
+
+## 15. Location, Identity and Browser Fingerprinting
+
+### VPN
+
+VPN stands for Virtual Private Network.
+
+A VPN can change the IP address visible to a destination website.
+
+However, using a VPN does not automatically make a user anonymous.
+
+### Tor
+
+Tor routes internet traffic through a network of relays.
+
+It is designed to improve privacy by separating aspects of the user's identity and network activity.
+
+### Browser Fingerprinting
+
+Browser fingerprinting identifies or distinguishes devices using browser and system characteristics.
+
+Examples:
+- Screen resolution.
+- Installed fonts.
+- User agent.
+- Browser configuration.
+
+Fingerprinting can work even when ordinary tracking cookies are unavailable.
+
+### Sock Puppets
+
+A sock puppet is a fabricated online identity.
+
+The lecture discusses this as an OPSEC concept but explicitly prohibits fake accounts and burner SIMs in Lab 6.
+
+**Important:** Lab 6 does not permit contacting employees or creating fake identities.
+
+---
+
+## 16. Behavioral OPSEC
+
+Technology alone cannot prevent human mistakes.
+
+### Cross-Contamination
+
+Cross-contamination occurs when information from separate activities becomes connected.
+
+For example, using personal accounts inside a research environment may associate personal information with research activity.
+
+### Physical Separation
+
+The lecture discusses separating research activities from personal devices.
+
+### Copy/Paste Discipline
+
+Accidentally copying personal information into a research environment can expose sensitive data.
+
+Examples:
+- Personal URLs.
+- Passwords.
+- Account information.
+
+### Human Factors
+
+| Risk | Security principle |
+|---|---|
+| Mixing personal and research activities | Separation |
+| Accidentally exposing credentials | Careful information handling |
+| Publishing unnecessary personal information | Data minimization |
+| Assuming tools guarantee anonymity | Understand tool limitations |
+
+**Key idea:** Human behavior is an important part of operational security.
+
+---
+
+## 17. OSINT vs. OPSEC
+
+OSINT and OPSEC are closely related but serve different purposes.
+
+| Feature | OSINT | OPSEC |
+|---|---|---|
+| Full name | Open Source Intelligence | Operational Security |
+| Main purpose | Collect and analyze public information | Protect critical information |
+| Focus | Information discovery | Information protection |
+| Example | Examining public DNS records | Preventing accidental information disclosure |
+| Security benefit | Understand public exposure | Reduce public exposure |
+
+### Signal vs. Noise
+
+The internet contains large amounts of information.
+
+OSINT involves filtering irrelevant information (noise) to identify useful information (signal).
+
+OPSEC focuses on preventing sensitive information from becoming available for others to collect.
+
+---
+
+## 18. Lab 6 – Open Source Intelligence
+
+### The Silent Stakeout
+
+The lab involves investigating a real-world company or organization in Iceland using legally accessible public information.
+
+### Main Tasks
+
+1. Select an Icelandic company or organization.
+2. Collect information from publicly accessible sources.
+3. Use at least three different OSINT methods.
+4. Document the method behind every finding.
+5. Analyze the organization's public information exposure.
+6. Discuss potential security implications without carrying out an attack.
+7. Cite every source properly.
+8. Use a citation manager and export references as BibTeX.
+
+### Possible Research Categories
+
+| Category | Example evidence |
+|---|---|
+| Corporate information | Public annual reports |
+| Domain information | Whois records |
+| DNS | MX, TXT and NS records |
+| Certificates | Certificate Transparency records |
+| Documents | Public PDF metadata |
+| Website technology | Publicly visible technology information |
+| Historical information | Archived website versions |
+| Business relationships | Publicly documented partnerships |
+
+### Lab Restrictions
+
+- Passive OSINT only.
+- No hacking.
+- No unauthorized access.
+- No contacting employees.
+- No fake accounts.
+- No burner SIMs.
+- No bribery.
+- No breaking and entering.
+- Do not execute an attack.
+
+### Documentation Requirements
+
+Every finding should include:
+- The information discovered.
+- The method used.
+- The source.
+- Its relevance.
+- Its potential security implications.
+
+**Important:** According to the lecture, a finding without a documented method will not be graded.
+
+---
+
+## 19. Important Commands
+
+| Command | Purpose |
+|---|---|
+| `dig example.com MX` | Displays mail exchange records |
+| `dig example.com TXT` | Displays TXT records |
+| `dig +short example.com NS` | Displays name server records |
+| `pdfinfo document.pdf` | Displays PDF metadata |
+| `exiftool document.pdf` | Displays document metadata |
+
+The example domain `example.com` is used as a placeholder for demonstrating command syntax.
+
+---
+
+## 20. Important Terminology
+
+| Term | Definition |
+|---|---|
+| OSINT | Open Source Intelligence |
+| OPSEC | Operational Security |
+| Reconnaissance | Information gathering before security assessment |
+| Grey literature | Material outside traditional commercial publishing |
+| Google Dorking | Advanced search engine filtering |
+| DNS | Domain Name System |
+| MX | Mail Exchange |
+| SPF | Sender Policy Framework |
+| DMARC | Domain-based Message Authentication, Reporting and Conformance |
+| CT | Certificate Transparency |
+| EXIF | Exchangeable Image File Format |
+| Metadata | Information describing other data |
+| Fingerprinting | Identifying characteristics of a system or device |
+| Doxing | Exposing personal information, often to cause harm |
+| Spear phishing | Targeted phishing |
+| Sock puppet | Fabricated online identity |
+| Passive reconnaissance | Research using existing information without direct probing |
+| Reciprocal surveillance | Observation of the investigator by the investigated party |
+
+---
+
+## 21. Further Research and Discussion Questions
+
+### OSINT
+
+1. What is the difference between public and classified intelligence?
+2. Can commercially available information be considered OSINT?
+3. Why is OSINT not limited to Google?
+4. What is the difference between passive and active reconnaissance?
+5. How can organizations benefit from defensive OSINT?
+
+### DNS and Metadata
+
+1. What does an MX record reveal?
+2. What is the purpose of SPF?
+3. What are the three DMARC policies?
+4. How can Certificate Transparency logs reveal domain information?
+5. What information may be stored in PDF metadata?
+6. Why should organizations sanitize documents before publication?
+
+### OPSEC
+
+1. What is Operational Security?
+2. What is reciprocal surveillance?
+3. What is browser fingerprinting?
+4. Why is a VPN not a guarantee of anonymity?
+5. What is cross-contamination?
+6. Why are human factors important in operational security?
+
+### Ethics and Legal Considerations
+
+1. Why must OSINT remain within legal boundaries?
+2. Why does public availability not justify every possible use of information?
+3. What is the difference between identifying a potential weakness and exploiting it?
+4. Why does Lab 6 prohibit contacting employees?
+
+---
+
+## 22. Connections to Previous Lectures
+
+| Previous lecture concept | Connection to Lecture 06 |
+|---|---|
+| Attack surface | OSINT can reveal publicly exposed information |
+| Virtualization | VMs can isolate research environments |
+| Confidentiality | Metadata may expose sensitive information |
+| Least privilege | Limits unnecessary access to information |
+| Defense in depth | Combines technical and organizational protections |
+| Cryptography | Certificate Transparency provides visibility into TLS certificates |
+| Authentication | SPF and DMARC support email authentication |
+| Human factors | Social engineering exploits human behavior |
+
+---
+
+## 23. Key Takeaways
+
+- OSINT stands for Open Source Intelligence.
+- OPSEC stands for Operational Security.
+- OSINT uses legally accessible public information.
+- Paid information can still qualify as OSINT.
+- Public information can be combined to reveal sensitive details.
+- Red Teams and Blue Teams both use OSINT.
+- Search engines maintain different indexes and rankings.
+- DNS records can reveal service providers.
+- MX records identify mail servers.
+- SPF identifies authorized email senders.
+- DMARC defines email authentication policies.
+- Certificate Transparency logs provide public certificate information.
+- Documents and images may contain hidden metadata.
+- Public website content can reveal technologies.
+- Browser fingerprinting can work without cookies.
+- Privacy tools do not guarantee anonymity.
+- Human behavior is an important part of OPSEC.
+- Lab 6 requires at least three different OSINT methods.
+- Every finding must have a documented method and citation.
+- Lab 6 is passive-only and does not authorize attacks.
+
+---
+
+## 24. References and Further Reading
+
+### Lecture Slides
+
+**L06 – Open Source Intelligence (OSINT)**
+
+Course lecture slides, T-401-ICYB, Reykjavík University, 30 November 2026.
+
+Lecturer: Stephan Schiffel.
+
+Relevance: Main source for the concepts, terminology, tools and techniques discussed in this lecture.
+
+### Recommended Resources
+
+| Resource | Description |
+|---|---|
+| [OSINT Framework](https://osintframework.com/) | Directory of OSINT tools |
+| [ICANN Lookup](https://lookup.icann.org/) | Domain registration information |
+| [Certificate Transparency](https://certificate.transparency.dev/) | Information about public certificate logs |
+| [crt.sh](https://crt.sh/) | Certificate Transparency search interface |
+| [Wayback Machine](https://web.archive.org/) | Historical website archives |
+| [DNSDumpster](https://dnsdumpster.com/) | DNS information |
+| [ExifTool](https://exiftool.org/) | File metadata analysis |
+| [TinEye](https://tineye.com/) | Reverse image search |
+| [Google Earth](https://earth.google.com/) | Geographical imagery |
+| [SunCalc](https://www.suncalc.org/) | Sun position information |
+| [Wappalyzer](https://www.wappalyzer.com/) | Website technology identification |
+| [Tor Project](https://www.torproject.org/) | Internet privacy technology |
+| [Tails](https://tails.net/) | Privacy-oriented operating system |
+| [Zotero](https://www.zotero.org/) | Citation and reference management |
+
+### Keywords
+
+`OSINT` · `OPSEC` · `Reconnaissance` · `Google Dorking` · `DNS` · `Whois` · `MX` · `SPF` · `DMARC` · `Certificate Transparency` · `EXIF` · `Metadata` · `Fingerprinting` · `Social Engineering` · `Red Team` · `Blue Team` · `Passive Reconnaissance` · `BibTeX`
+
+---
+
+**Study note:** These notes summarize Lecture 06 and its practical connection to Lab 6. The original lecture slides should be used when checking exact terminology and assignment requirements. Additional explanations, illustrative commands and resource links have been included for studying.

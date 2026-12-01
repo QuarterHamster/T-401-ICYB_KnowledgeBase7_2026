@@ -1,0 +1,100 @@
+head
+    Read the first N lines.
+        $ head -n <N> file
+
+    Read lines stopping at N.
+        $ head -n -<N> file
+
+    
+
+tail
+    Read the last N lines of a file.
+        $ tail -n <N> file
+
+    Read lines dropping last N
+        $ tail -n +<N> file
+
+
+grep
+    Search for a string in files (regex)
+        $ grep "Call me " mobydick.txt
+        Call me Ishmael. Some years ago never mind how
+
+    Inverse search (Anything that doesn't match)
+        $ grep -v "foo" foo_bar_biz_baz.txt
+        bar
+        biz
+        baz
+
+tr
+    Replace characters
+        $ echo "foo bar biz baz" | tr  "z" "X"
+        foo bar biX baX 
+
+        $ echo "Foo Bar Biz Baz" | tr "[:upper:][:lower:]" "[:lower:][:upper:]"
+        fOO bAR bIZ bAZ
+
+    Delete characters
+        $ echo "foo bar biz baz" | tr  -d "za"
+        foo br bi 
+
+sed
+
+    Replace text
+        # Only first instace 
+        echo "foo foo bar bar" | sed "s/foo/spam/"
+        spam foo bar bar
+
+        # globally with g postfix
+        echo "foo foo bar bar" | sed "s/foo/spam/g"
+        spam spam bar bar
+
+cut
+    Split by a seperator 
+        $ echo "foo,bar" | cut -d "," -f 1
+        foo
+
+        $ echo "foo,bar" | cut -d "," -f 2
+        bar
+
+awk
+    @TODO
+
+
+sort
+    @TODO
+
+uniq
+    @TODO
+
+jq
+    @TODO
+
+sha256sum / md5sum
+    Calculate checksums of files.
+        $ echo "foo" | sha256sum
+        b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c  -
+
+        $ sha256sum mobydick.txt
+        2e67f0286fdb1e21fd3b2721324e24a2b9b294be6a91e3b1466b468f3e537bdf  mobydick.txt
+    
+sudo
+    Run a command as root
+        $ sudo whoami
+        root
+    
+    Lists privileges for the invoking user.
+        $ sudo -l 
+
+
+curl
+    @TODO
+
+
+
+base64
+    $ echo "foo" | base64
+    Zm9vCg==
+
+    $ echo "Zm9vCg==" | base64 -d 
+    foo

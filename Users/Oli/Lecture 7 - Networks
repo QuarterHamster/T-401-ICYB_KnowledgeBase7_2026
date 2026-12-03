@@ -1,0 +1,1109 @@
+
+# Lecture – Computer Networks (Part 2)
+
+**Course:** T-401-ICYB – Introduction to Cyber Security  
+**Lecture date:** 1 December 2026  
+**Lecturer:** Stephan Schiffel
+
+---
+
+## 1. Introduction to Computer Networks
+
+A computer network allows devices to communicate and exchange information.
+
+Network communication is divided into different layers. Each layer has a specific responsibility.
+
+### The Network Layers
+
+| Layer | Main Responsibility | Examples |
+|---|---|---|
+| Application Layer | Provides network services to applications. | HTTP, DNS, SMTP |
+| Transport Layer | Provides communication between programs. | TCP, UDP |
+| Network Layer | Delivers packets between different networks. | IP |
+| Link Layer | Delivers data between devices on the same network. | Ethernet, Wi-Fi, Bluetooth |
+
+### Important Differences
+
+- **Link Layer:** Communication between devices on the same network.
+- **Network Layer:** Communication between devices across different networks.
+- **Transport Layer:** Communication between programs using port numbers.
+- **Application Layer:** Services used by applications and users.
+
+## 2. Internet / Network Layer
+
+The Network Layer is responsible for delivering packets from a source device to a destination device, even when they are located on different networks.
+
+### Main Functions
+
+The Network Layer has three main responsibilities:
+
+1. **Addressing:** Each device receives an IP address.
+2. **Packetization:** Data is divided into smaller packets.
+3. **Routing:** Packets are directed through networks towards their destination.
+
+### IP – Internet Protocol
+
+IP is responsible for addressing and delivering packets across networks.
+
+IP uses a **best-effort delivery service**.
+
+This means IP tries to deliver packets but does not guarantee that delivery will be successful.
+
+IP does not guarantee:
+
+- Successful packet delivery.
+- Packets arriving in the correct order.
+- Delivery within a specific time.
+- Guaranteed bandwidth.
+- Confidentiality or encryption.
+- Protection against packet modification.
+
+**Important:** IP provides best-effort delivery, not guaranteed delivery.
+
+## 3. IPv4 Addresses
+
+An IPv4 address identifies a device on an IP network.
+
+An IPv4 address contains **32 bits**, divided into four groups called octets.
+
+Each octet contains 8 bits and has a decimal value between 0 and 255.
+
+**Example:**
+
+`10.137.0.18`
+
+| Octet | Decimal | Binary |
+|---|---:|---|
+| 1 | 10 | 00001010 |
+| 2 | 137 | 10001001 |
+| 3 | 0 | 00000000 |
+| 4 | 18 | 00010010 |
+
+### IPv4 Address Structure
+
+An IPv4 address contains two main parts:
+
+- **Network portion:** Identifies the network.
+- **Host portion:** Identifies a device within that network.
+
+The number of bits assigned to each part depends on the subnet mask or CIDR prefix.
+
+## 4. CIDR and Subnet Masks
+
+**CIDR (Classless Inter-Domain Routing)** identifies how many bits of an IP address belong to the network.
+
+It is written using a slash followed by the number of network bits.
+
+**Example:**
+
+`10.137.0.18/28`
+
+This means:
+
+- 28 bits are used for the network.
+- 4 bits are used for hosts.
+- The subnet contains 16 total addresses.
+- Normally, 14 addresses can be assigned to devices.
+
+### Important Formulas
+
+Total number of addresses:
+
+`2^host bits`
+
+Normally usable host addresses:
+
+`2^host bits - 2`
+
+The two excluded addresses are:
+
+- Network address.
+- Broadcast address.
+
+### Common CIDR Prefixes
+
+| CIDR | Host Bits | Total Addresses | Usable Hosts |
+|---|---:|---:|---:|
+| /24 | 8 | 256 | 254 |
+| /25 | 7 | 128 | 126 |
+| /26 | 6 | 64 | 62 |
+| /27 | 5 | 32 | 30 |
+| /28 | 4 | 16 | 14 |
+| /29 | 3 | 8 | 6 |
+| /30 | 2 | 4 | 2 |
+
+Special cases:
+
+- `/31` uses both addresses.
+- `/32` represents one individual IP address.
+
+### Example: 10.137.0.18/28
+
+The correct network is `10.137.0.16/28`.
+
+| Address Type | IP Address |
+|---|---|
+| Network address | 10.137.0.16 |
+| First usable address | 10.137.0.17 |
+| Last usable address | 10.137.0.30 |
+| Broadcast address | 10.137.0.31 |
+
+## 5. Reserved IPv4 Addresses
+
+Some IPv4 addresses are reserved for special purposes.
+
+| Address Range | Purpose |
+|---|---|
+| 127.0.0.1 | Localhost |
+| 10.0.0.0/8 | Private network |
+| 172.16.0.0/12 | Private network |
+| 192.168.0.0/16 | Private network |
+| 224.0.0.0 – 239.255.255.255 | Multicast |
+| 255.255.255.255 | Limited broadcast |
+
+### Localhost
+
+`127.0.0.1` refers to the computer itself.
+
+It is commonly used to test network services running locally.
+
+### Private IP Addresses
+
+Private IP addresses are used inside local networks.
+
+They are not directly routable over the public Internet.
+
+Common examples include:
+
+- `192.168.1.10`
+- `10.0.0.5`
+- `172.16.0.10`
+
+## 6. NAT – Network Address Translation
+
+**NAT (Network Address Translation)** allows multiple devices on a private network to share one public IP address.
+
+This is commonly used in home and business networks.
+
+### How NAT Works
+
+Imagine a network containing three computers:
+
+- Host A: `192.168.1.10`
+- Host B: `192.168.1.11`
+- Host C: `192.168.1.12`
+
+The router has one public IP address:
+
+`203.0.113.5`
+
+When a device sends a request to the Internet:
+
+1. The device sends a packet using its private IP address.
+2. The router replaces the private source IP and port with its public IP and a new port.
+3. The router stores this information in a NAT table.
+4. The response arrives at the router.
+5. The router checks the NAT table and forwards the response to the correct device.
+
+### Advantages of NAT
+
+- Allows multiple devices to share one public IP address.
+- Helps conserve IPv4 addresses.
+- Normally prevents unsolicited incoming connections without an existing mapping.
+
+### Disadvantages of NAT
+
+- Makes direct connections between devices more difficult.
+- Can cause problems with peer-to-peer applications.
+- Makes hosting services from a private network harder.
+- The outside world normally sees the router's public IP instead of the individual device's IP.
+
+### NAT and Security
+
+NAT is not a firewall.
+
+It mainly translates IP addresses and ports. It does not inspect all traffic for malicious activity.
+
+For example, a user clicking a phishing link creates an outgoing connection. NAT does not automatically block this connection.
+
+**UPnP and NAT-PMP:** These technologies allow applications to request port forwarding from a router. This can create additional security risks.
+
+**CGNAT:** Carrier-Grade NAT allows an Internet provider to share public IP addresses between multiple customers.
+
+## 7. Packet Switching and Routing
+
+### Packet Switching
+
+Packet switching divides data into smaller packets before sending it across a network.
+
+Important characteristics:
+
+- Packets can travel through different routes.
+- Packets may arrive in a different order.
+- Packets can be delayed or lost.
+- The receiver reassembles the data.
+
+This allows network resources to be shared efficiently.
+
+### Routing
+
+Routing determines where packets should be forwarded.
+
+A router:
+
+1. Reads the destination IP address.
+2. Checks its forwarding table.
+3. Selects the next hop.
+4. Sends the packet to the next router.
+
+Each router makes its own forwarding decision.
+
+### Longest Prefix Match
+
+Routers use **Longest Prefix Match** to select the most specific matching route.
+
+Example:
+
+- `10.0.0.0/8`
+- `10.1.1.0/24`
+
+If a packet is going to `10.1.1.7`, the router chooses `/24`.
+
+This is because `/24` is more specific than `/8`.
+
+### Static and Dynamic Routing
+
+- **Static routing:** Routes are manually configured.
+- **Dynamic routing:** Routers learn routes through routing protocols.
+
+## 8. BGP – Border Gateway Protocol
+
+**BGP (Border Gateway Protocol)** is used to exchange routing information between large networks called Autonomous Systems (AS).
+
+BGP announcements tell other networks which IP address ranges can be reached through a particular network.
+
+### BGP Security Problems
+
+BGP has an important security weakness: route announcements are not automatically verified.
+
+An attacker or incorrectly configured network may announce an IP range it does not own.
+
+This can cause traffic to be redirected to the wrong network.
+
+This is called a **BGP hijack**.
+
+### BGP Hijacking Example
+
+In 2008, Pakistan Telecom announced a more specific route for YouTube's IP address range.
+
+The announcement was accepted and spread by other networks.
+
+As a result, YouTube became unreachable worldwide for approximately two hours.
+
+### RPKI
+
+**RPKI (Resource Public Key Infrastructure)** helps verify which networks are authorized to announce particular IP address ranges.
+
+It uses cryptographic signatures to provide additional validation for BGP routing announcements.
+
+## 9. Transport Layer
+
+The Transport Layer provides end-to-end communication between programs running on different devices.
+
+Programs are identified using port numbers.
+
+The two main transport protocols are TCP and UDP.
+
+### TCP – Transmission Control Protocol
+
+TCP is a connection-oriented protocol.
+
+Characteristics:
+
+- Establishes a connection before sending data.
+- Uses a three-way handshake.
+- Provides reliable delivery.
+- Keeps data in the correct order.
+- Uses flow control and congestion control.
+
+Examples:
+
+- HTTP.
+- SMTP.
+- SSH.
+
+### UDP – User Datagram Protocol
+
+UDP is a connectionless protocol.
+
+Characteristics:
+
+- Does not require a handshake.
+- Does not guarantee delivery.
+- Does not guarantee packet order.
+- Has less communication overhead.
+- Can be useful for applications that need low latency.
+
+Examples:
+
+- DNS.
+- Streaming.
+- VoIP.
+
+### TCP vs UDP
+
+| TCP | UDP |
+|---|---|
+| Connection-oriented | Connectionless |
+| Uses a handshake | No handshake |
+| Reliable delivery | No delivery guarantee |
+| Maintains packet order | No ordering guarantee |
+| More overhead | Less overhead |
+| HTTP, SMTP, SSH | DNS, streaming, VoIP |
+
+### TCP Three-Way Handshake
+
+TCP uses a three-way handshake to establish a connection.
+
+1. **SYN:** The client requests a connection.
+2. **SYN-ACK:** The server accepts and responds.
+3. **ACK:** The client confirms the connection.
+
+After these three steps, communication can begin.
+
+## 10. Transport Layer Attacks
+
+Transport protocols have weaknesses that attackers can exploit.
+
+### SYN Flooding
+
+A SYN flood is a denial-of-service attack against TCP connections.
+
+The attacker sends many SYN requests but does not complete the handshakes.
+
+This creates many half-open connections and can fill the server's connection table.
+
+**Defence:**
+
+- SYN cookies.
+- Connection limits.
+- Rate limiting.
+
+### UDP Spoofing
+
+UDP does not use a connection handshake.
+
+An attacker can therefore send UDP packets with a fake source IP address.
+
+This is called source IP spoofing.
+
+**Defence:**
+
+- Ingress filtering.
+- BCP 38.
+- Proper network filtering.
+
+### UDP Amplification
+
+UDP amplification uses a small request to generate a much larger response.
+
+The attacker can spoof the victim's IP address so that the response is sent to the victim.
+
+This can create a denial-of-service attack.
+
+**Defence:**
+
+- Disable open resolvers.
+- Configure services securely.
+- Apply network filtering.
+
+## 11. Application Layer
+
+The Application Layer provides services that applications use to communicate over networks.
+
+Important application protocols include:
+
+- HTTP and HTTPS.
+- DNS.
+- DHCP.
+- SMTP.
+- IMAP.
+- POP3.
+- FTP.
+- SMB.
+- SSH.
+
+## 12. HTTP and HTTPS
+
+**HTTP (Hypertext Transfer Protocol)** is used for communication between web browsers and web servers.
+
+The default HTTP port is **80**.
+
+HTTP uses a request-and-response model.
+
+A client sends a request, and the server returns a response.
+
+### HTTP Characteristics
+
+- Uses methods such as GET and POST.
+- Uses status codes to describe responses.
+- Is stateless by default.
+- Uses cookies to maintain session information.
+
+### Stateless Communication
+
+Stateless means that each HTTP request is treated independently.
+
+Cookies can be used to remember information about users between requests.
+
+For example, a website may use a session cookie to keep a user logged in.
+
+### HTTP Security Problems
+
+Normal HTTP sends information in cleartext.
+
+This means attackers who can observe the communication may be able to:
+
+- Read requests and responses.
+- Steal session cookies.
+- Modify information.
+- Access sensitive data.
+
+A stolen session cookie may allow an attacker to impersonate a logged-in user.
+
+### HTTPS
+
+**HTTPS = HTTP + TLS**
+
+HTTPS uses Transport Layer Security to protect HTTP communication.
+
+Default port: **443**.
+
+HTTPS provides:
+
+- Encryption.
+- Integrity protection.
+- Server authentication.
+
+**Important:** HTTPS protects information during transmission, but it does not automatically mean that the website itself is trustworthy.
+
+## 13. TLS – Transport Layer Security
+
+TLS is a security protocol that protects communication between applications.
+
+It is commonly used with:
+
+- HTTP.
+- SMTP.
+- IMAP.
+
+### Main Security Properties
+
+| Property | Explanation |
+|---|---|
+| Confidentiality | Prevents unauthorized people from reading data. |
+| Integrity | Helps detect unauthorized changes to data. |
+| Authentication | Helps verify the identity of the server. |
+
+TLS protects the content of a connection, but some connection information remains visible.
+
+Examples:
+
+- Source and destination IP addresses.
+- Port numbers.
+- Amount of data transferred.
+- Connection timing.
+
+### TLS Handshake
+
+The TLS handshake establishes the cryptographic keys needed for secure communication.
+
+1. **ClientHello:** The client sends supported TLS versions, encryption methods, a random value, server name and key share.
+2. **ServerHello:** The server selects the encryption method and sends its certificate, certificate chain and key share.
+3. **Key Establishment:** Both sides calculate the same shared key.
+4. **Secure Communication:** Encrypted communication begins.
+
+Modern TLS can establish shared keys with one round trip in the handshake.
+
+## 14. Telnet and SSH
+
+Telnet and SSH are protocols used for remote administration.
+
+### Telnet
+
+Telnet uses port **23**.
+
+Characteristics:
+
+- Allows remote access to another computer.
+- Sends information without encryption.
+- Passwords can be read if traffic is intercepted.
+- Considered insecure and outdated.
+
+### SSH – Secure Shell
+
+SSH uses port **22**.
+
+Characteristics:
+
+- Provides encrypted remote access.
+- Protects passwords and other transmitted information.
+- Supports authentication using key pairs.
+- Can also be used for secure file transfer.
+
+Example:
+
+```bash
+ssh user@host
+```
+
+### Hardening SSH
+
+SSH servers should be configured securely because they are common targets for password guessing attacks.
+
+Important security measures:
+
+1. Disable password authentication when using SSH keys.
+2. Disable direct root login.
+3. Only allow necessary user accounts.
+4. Use fail2ban to reduce repeated login attempts.
+5. Apply rate limits.
+6. Restrict access using firewall rules.
+7. Use a management network or jump host.
+
+Example configuration options:
+
+```text
+PasswordAuthentication no
+PermitRootLogin no
+AllowUsers username
+```
+
+## 15. DNS – Domain Name System
+
+DNS translates human-readable domain names into IP addresses.
+
+For example:
+
+`ru.is → IP address`
+
+People remember domain names more easily than IP addresses.
+
+Routers use IP addresses to forward packets.
+
+DNS normally uses port **53**.
+
+### DNS Resolution
+
+When a user visits a website:
+
+1. The computer checks its DNS cache.
+2. If the answer is not cached, it asks a DNS resolver.
+3. The resolver may contact other DNS servers.
+4. The IP address is returned.
+5. The computer connects to the destination.
+
+Example command:
+
+```bash
+dig ru.is
+```
+
+### DNS Security Problems
+
+DNS can be attacked because traditional DNS usually uses UDP and does not authenticate answers.
+
+Common attacks include:
+
+- DNS cache poisoning.
+- DNS tunnelling.
+- DNS amplification.
+- Typosquatting.
+
+### DNS Cache Poisoning
+
+DNS cache poisoning occurs when an attacker causes false DNS information to be stored in a resolver's cache.
+
+For example, a user may try to visit their bank but receive an attacker's IP address instead.
+
+### DNSSEC
+
+**DNSSEC (Domain Name System Security Extensions)** adds digital signatures to DNS information.
+
+It helps verify that DNS responses have not been modified and come from an authenticated DNS chain.
+
+## 16. DHCP – Dynamic Host Configuration Protocol
+
+DHCP automatically provides network configuration to devices.
+
+It normally assigns:
+
+- IP addresses.
+- Subnet masks.
+- Default gateways.
+- DNS server addresses.
+
+DHCP uses:
+
+- UDP port 67 for the server.
+- UDP port 68 for the client.
+
+### Rogue DHCP Attack
+
+A Rogue DHCP attack occurs when an attacker creates a fake DHCP server.
+
+The attacker's server responds to a device before the legitimate DHCP server.
+
+The victim may receive incorrect network settings, such as the attacker's computer as the default gateway.
+
+This can allow a Man-in-the-Middle attack.
+
+## 17. Email Protocols
+
+Email uses different protocols for sending and retrieving messages.
+
+### SMTP – Simple Mail Transfer Protocol
+
+SMTP is used to send email.
+
+It transfers messages:
+
+- From a client to a mail server.
+- Between mail servers.
+
+SMTP commonly uses port 25 for server-to-server communication.
+
+TLS can protect the connection using STARTTLS or implicit TLS.
+
+### IMAP – Internet Message Access Protocol
+
+IMAP is used to retrieve and synchronise email from a mail server.
+
+Default port: 143.
+
+### POP3 – Post Office Protocol Version 3
+
+POP3 is used to download email from a mail server.
+
+Default port: 110.
+
+### Email Security Problems
+
+The sender's email address can be faked.
+
+The `From:` field does not prove who actually sent a message.
+
+### SPF, DKIM and DMARC
+
+These technologies help protect email domains against spoofing.
+
+| Technology | Purpose |
+|---|---|
+| SPF | Defines which mail servers are allowed to send email for a domain. |
+| DKIM | Uses digital signatures to verify email authenticity and integrity. |
+| DMARC | Defines how receivers should handle messages that fail authentication checks. |
+
+## 18. File Sharing
+
+File-sharing protocols allow computers to transfer files and access shared resources.
+
+### FTP – File Transfer Protocol
+
+FTP uses ports 20 and 21.
+
+- Port 21 is used for control communication.
+- Port 20 is traditionally used for data in active FTP.
+- Information is not encrypted by standard FTP.
+- Usernames and passwords can be exposed.
+
+Safer alternatives:
+
+- SFTP.
+- FTPS.
+
+### SMB – Server Message Block
+
+SMB is commonly used for file sharing on Windows networks.
+
+It normally uses port **445**.
+
+Security weaknesses include:
+
+- NTLM authentication relay attacks.
+- Vulnerabilities in older SMB versions.
+- SMBv1 remote code execution vulnerabilities.
+
+Examples of attacks involving SMBv1:
+
+- EternalBlue.
+- WannaCry.
+- NotPetya.
+
+### SMB Defences
+
+1. Disable SMBv1.
+2. Require SMB signing.
+3. Block port 445 at the network boundary.
+4. Keep systems updated.
+
+### SMB Client Example
+
+```bash
+# List available shares
+smbclient -L //10.0.0.5 -N
+
+# Connect to a share
+smbclient //10.0.0.5/C$ -U admin
+
+# List files
+ls
+
+# Download a file
+get xyz
+```
+
+## 19. Packet Filtering Firewalls
+
+A firewall controls which network traffic is allowed to enter or leave a network.
+
+A packet-filtering firewall normally operates at the network boundary.
+
+It checks packet information against rules called an **Access Control List (ACL)**.
+
+### Firewall Filtering Criteria
+
+A firewall can check:
+
+- Source IP address.
+- Destination IP address.
+- Source port.
+- Destination port.
+- Protocol.
+- Connection state.
+
+### Firewall Actions
+
+- **ALLOW:** Permit the traffic.
+- **DROP:** Block the traffic.
+
+### Example Firewall Rules
+
+| Source | Destination Port | Action |
+|---|---:|---|
+| Any | 443 | ALLOW |
+| Admin | 22 | ALLOW |
+| Any | 445 | DENY |
+| Any | Any | DENY |
+
+### Default Deny
+
+Default Deny means that traffic is blocked unless it is explicitly allowed by a rule.
+
+This is an important security principle because it prevents unknown or unnecessary traffic from being accepted.
+
+### Firewall Limitations
+
+A normal packet-filtering firewall cannot read the contents of encrypted HTTPS traffic.
+
+It can see that a connection is using port 443, but it cannot normally inspect the encrypted HTTP request.
+
+An application-layer firewall can inspect more detailed application traffic.
+
+## 20. VPN – Virtual Private Network
+
+A VPN creates an encrypted tunnel between a device and a VPN gateway.
+
+It is commonly used to protect network communication over untrusted networks.
+
+### Advantages of VPNs
+
+- Protects communication on public Wi-Fi.
+- Encrypts traffic between the device and VPN gateway.
+- Hides the user's original public IP address from destination websites.
+- Allows access to private networks.
+
+### Limitations of VPNs
+
+- The VPN provider can see connection destinations.
+- A VPN does not guarantee anonymity.
+- A VPN does not protect an already compromised computer.
+- Users must trust the VPN provider.
+- A provider's no-logs policy is a claim that must be trusted.
+
+**Important:** A VPN moves trust from the local network or ISP to the VPN provider. It does not remove the need to trust someone.
+
+## 21. Tor – The Onion Router
+
+Tor is a network designed to improve online privacy by routing traffic through multiple relays.
+
+A typical Tor circuit contains three relays:
+
+1. Entry relay.
+2. Middle relay.
+3. Exit relay.
+
+The destination website sees the IP address of the exit relay rather than the user's original IP address.
+
+### Advantages of Tor
+
+- Hides the user's original IP address from the destination website.
+- Routes traffic through multiple relays.
+- Makes it more difficult to connect a user directly to their destination.
+
+### Limitations of Tor
+
+- Does not protect against every type of network monitoring.
+- An observer monitoring both ends may be able to correlate traffic.
+- Logging into a personal account can reveal the user's identity.
+- Tor does not automatically protect users from their own actions.
+
+## 22. Network Tools and Commands
+
+Network tools are used to investigate connectivity, identify devices, inspect traffic and troubleshoot network problems.
+
+### Connectivity and Network Paths
+
+| Command | Purpose |
+|---|---|
+| `ping ru.is` | Checks connectivity and measures response time. |
+| `traceroute ru.is` | Shows the network path on Linux. |
+| `tracert ru.is` | Shows the network path on Windows. |
+
+**Ping:** Sends ICMP Echo Requests to check whether a host responds.
+
+**RTT (Round-Trip Time):** Measures how long it takes for a request to travel to a destination and for the response to return.
+
+**Traceroute:** Uses TTL values to discover the routers packets pass through.
+
+### Network Interface Commands
+
+| Linux Command | Purpose | Windows PowerShell |
+|---|---|---|
+| `ip addr` | Displays IP and MAC addresses. | `Get-NetIPAddress` |
+| `ip route` | Displays the routing table. | `Get-NetRoute` |
+| `ip neigh` | Displays the neighbour/ARP table. | `Get-NetNeighbor` |
+
+### Socket and DNS Commands
+
+| Command | Purpose |
+|---|---|
+| `ss -tunlp` | Displays listening TCP and UDP sockets. |
+| `dig ru.is` | Performs a DNS lookup. |
+| `dig ru.is MX` | Looks up mail server records. |
+| `dig @1.1.1.1 ru.is` | Queries a specific DNS server. |
+| `nslookup ru.is` | Performs a basic DNS lookup. |
+
+### Security and Debugging Tools
+
+| Tool | Purpose |
+|---|---|
+| Wireshark | Graphical network packet analysis. |
+| tcpdump | Captures packets from the command line. |
+| tshark | Command-line version of Wireshark. |
+| nmap | Discovers devices, ports and services. |
+
+Examples:
+
+```bash
+# Capture traffic on port 80
+tcpdump -i eth0 port 80
+
+# Display HTTP POST requests
+tshark -Y "http.request.method == POST"
+```
+
+## 23. Nmap – Network Scanning
+
+Nmap is a network exploration tool used to discover devices, open ports and running services.
+
+It can help administrators understand which systems and services are available on a network.
+
+### Three Important Nmap Commands
+
+**1. Host Discovery**
+
+```bash
+nmap -sn 10.137.0.0/28
+```
+
+- Checks which devices respond.
+- Does not perform a port scan.
+- Useful for discovering active devices.
+
+**2. Service Detection**
+
+```bash
+nmap -sV 10.137.0.5
+```
+
+- Checks common ports.
+- Identifies open services.
+- Attempts to determine service versions.
+
+**3. Scan All Ports**
+
+```bash
+nmap -sV -p- 10.137.0.5
+```
+
+- Scans all TCP ports.
+- Attempts to identify the services and versions running on them.
+
+### Important Security Warning
+
+Unauthorized network scanning can be a criminal offence.
+
+Only scan systems and networks where you have explicit permission.
+
+## 24. Other Application and Network Tools
+
+### curl
+
+`curl` is used to communicate with web servers from the command line.
+
+Example:
+
+```bash
+curl -I https://ru.is
+```
+
+This requests the HTTP response headers.
+
+### FTP
+
+Connects to an FTP server.
+
+```bash
+ftp 10.0.0.5
+```
+
+### SMBClient
+
+Used to list and access SMB network shares.
+
+```bash
+smbclient -L //10.0.0.5 -N
+```
+
+### Telnet and Netcat
+
+Can be used to connect to text-based network services.
+
+```bash
+telnet 10.0.0.5 25
+```
+
+```bash
+nc -v 10.0.0.5 1883
+```
+
+### Mosquitto Subscribe
+
+Used to subscribe to MQTT messages.
+
+```bash
+mosquitto_sub -h 10.0.0.5 -t '#' -v
+```
+
+### Default Credentials
+
+Default usernames and passwords are a common security weakness.
+
+Example:
+
+`admin:admin`
+
+Attackers may try default credentials because many devices are installed without changing their original passwords.
+
+## 25. Important Security Attacks and Defences
+
+| Attack | Explanation | Defence |
+|---|---|---|
+| BGP Hijacking | False routing announcement redirects traffic. | RPKI |
+| SYN Flood | Fills a server's connection table with half-open connections. | SYN cookies |
+| UDP Spoofing | Uses a fake source IP address. | Ingress filtering |
+| UDP Amplification | Uses small requests to generate large responses to a victim. | Disable open resolvers and filtering |
+| DNS Cache Poisoning | Inserts false DNS information into a resolver's cache. | DNSSEC |
+| Rogue DHCP | Fake DHCP server provides incorrect network settings. | DHCP snooping |
+| MITM | Attacker intercepts communication between two parties. | TLS and authentication |
+| SMB Relay | Relays authentication to another server. | SMB signing |
+| Password Guessing | Repeated attempts to guess login credentials. | SSH keys, fail2ban and rate limiting |
+
+## 26. Important Concepts to Remember
+
+### IP vs TCP
+
+- IP handles addressing and packet routing.
+- TCP provides reliable communication between programs.
+
+### TCP vs UDP
+
+- TCP is connection-oriented and reliable.
+- UDP is connectionless and does not guarantee delivery.
+
+### HTTP vs HTTPS
+
+- HTTP sends information without encryption.
+- HTTPS protects HTTP communication using TLS.
+
+### Telnet vs SSH
+
+- Telnet sends information in cleartext.
+- SSH provides encrypted remote access.
+
+### NAT vs Firewall
+
+- NAT translates private IP addresses and ports.
+- A firewall controls which traffic is allowed or blocked.
+- NAT is not a replacement for a firewall.
+
+### VPN vs Tor
+
+- VPN sends traffic through a VPN provider.
+- Tor sends traffic through multiple relays.
+- Neither guarantees complete anonymity.
+
+### DNS vs DHCP
+
+- DNS translates domain names into IP addresses.
+- DHCP automatically assigns network configuration to devices.
+
+## 27. Quick Revision – Important Ports
+
+| Protocol | Port | Purpose |
+|---|---:|---|
+| FTP Data | 20 | Traditional FTP data channel |
+| FTP Control | 21 | FTP control channel |
+| SSH | 22 | Secure remote access |
+| Telnet | 23 | Unencrypted remote access |
+| SMTP | 25 | Email sending |
+| DNS | 53 | Domain name resolution |
+| DHCP Server | 67 | DHCP server communication |
+| DHCP Client | 68 | DHCP client communication |
+| HTTP | 80 | Web communication |
+| POP3 | 110 | Email retrieval |
+| IMAP | 143 | Email retrieval |
+| HTTPS | 443 | Secure web communication |
+| SMB | 445 | Windows file sharing |
+
+## 28. Most Important Things to Study
+
+The following topics are particularly important for understanding this lecture:
+
+1. Network layers and their responsibilities.
+2. IPv4 addressing and CIDR calculations.
+3. Private and reserved IP addresses.
+4. NAT and how its translation table works.
+5. Routing and Longest Prefix Match.
+6. BGP hijacking and RPKI.
+7. Differences between TCP and UDP.
+8. TCP three-way handshake.
+9. HTTP, HTTPS and TLS.
+10. DNS, DHCP and their security weaknesses.
+11. SMTP, SPF, DKIM and DMARC.
+12. Firewalls, VPNs and Tor.
+13. Common network attacks and their defences.
+14. Linux and Windows network commands.
+15. Nmap scanning and service detection.
+
+**Main takeaway:** Computer networks allow devices and applications to communicate, but every layer introduces potential security weaknesses. Understanding how protocols work makes it easier to identify attacks, configure systems securely and troubleshoot network problems.
